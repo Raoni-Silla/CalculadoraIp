@@ -47,13 +47,13 @@ Abaixo estão os testes realizados com diferentes faixas de IP e Máscaras para 
 * **Entrada:** IP `192.168.1.50` | Máscara `255.255.255.0`
 * **Resultado Esperado:** Rede `.0`, Broadcast `.255`, 254 hosts.
 ![Teste Classe C](./docs/teste1.png.png)
-*(Coloque a imagem do seu print na pasta docs)*
+
 
 ### Teste 2: Rede com sub-divisão (/26)
 * **Entrada:** IP `10.0.0.75` | Máscara `255.255.255.192`
 * **Resultado Esperado:** Rede `10.0.0.64`, Broadcast `10.0.0.127`, 62 hosts.
 ![Teste Sub-rede](./docs/teste2.png.png)
-*(Coloque a imagem do seu print na pasta docs)*
+
 
 ---
 
