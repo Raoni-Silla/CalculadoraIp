@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:host {
+  display: block;
+  /* Share Tech Mono é a fonte que dá a cara exata do Watch Dogs */
+  font-family: 'Share Tech Mono', monospace; 
+  color: #d1d5db;
+  position: relative;
+  z-index: 1;
+}
+
+/* Efeito de Scanlines (Linhas de monitor antigo) passando por cima de tudo */
+:host::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  z-index: 100;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.card {
+  background: rgba(10, 11, 15, 0.85);
+  backdrop-filter: blur(8px);
+  /* Borda lateral forte simulando janelas do ctOS */
+  border-top: 1px solid #1f2937;
+  border-right: 1px solid #1f2937;
+  border-bottom: 1px solid #1f2937;
+  border-left: 4px solid #00f0ff; 
+  padding: 3rem;
+  position: relative;
+  /* Cortes diagonais nas quinas típicos da estética cyberpunk */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+  padding-bottom: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.card-header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: normal;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* O cursor piscante clássico */
+.card-header h1::before {
+  content: '█ ';
+  color: #00f0ff;
+  animation: blink 1s step-end infinite;
+}
+
+.card-header p {
+  margin: 0.5rem 0 0 0;
+  color: #00f0ff;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.input-group label {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.input-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid #374151;
+  border-left: 2px solid #374151;
+  color: #00f0ff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #00f0ff;
+  border-left: 2px solid #00f0ff;
+  background-color: rgba(0, 240, 255, 0.05);
+  box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.btn-calcular {
+  background-color: transparent;
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+  padding: 1.2rem;
+  font-size: 1.2rem;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  transition: all 0.2s;
+  /* Botão também com as quinas cortadas */
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+  margin-top: 1rem;
+}
+
+.btn-calcular:hover {
+  background-color: #00f0ff;
+  color: #050505;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+}
+
+.alert.error {
+  background: rgba(255, 0, 60, 0.05);
+  border: 1px solid #ff003c;
+  border-left: 4px solid #ff003c;
+  color: #ff003c;
+  padding: 1.2rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.results-section {
+  margin-top: 2.5rem;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.result-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #1f2937;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+/* Linha lateral marcando os dados */
+.result-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 2px; height: 100%;
+  background-color: #374151;
+  transition: background-color 0.3s;
+}
+
+.result-item:hover::before { background-color: #ffffff; }
+
+.result-item.highlight::before { background-color: #00f0ff; }
+.result-item.highlight {
+  background: rgba(0, 240, 255, 0.03);
+  border-color: rgba(0, 240, 255, 0.2);
+}
+
+.result-item .label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.result-item .value {
+  font-size: 1.3rem;
+  color: #e5e7eb;
+}
+
+.result-item.highlight .value {
+  color: #00f0ff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+@keyframes blink { 
+  50% { opacity: 0; } 
+}

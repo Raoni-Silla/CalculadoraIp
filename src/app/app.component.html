@@ -1,0 +1,78 @@
+<main class="container">
+  <div class="card">
+    <header class="card-header">
+      <h1>Calculadora de Sub-rede</h1>
+      <p>Insira os dados para analisar a rede</p>
+    </header>
+
+    <section class="form-section">
+      <div class="input-group">
+        <label for="ip">Endereço IP</label>
+        <input 
+          type="text" 
+          id="ip" 
+          [(ngModel)]="request.ip" 
+          placeholder="Ex: 192.168.1.50"
+          autocomplete="off">
+      </div>
+
+      <div class="input-group">
+        <label for="mascara">Máscara de Sub-rede</label>
+        <input 
+          type="text" 
+          id="mascara" 
+          [(ngModel)]="request.mascara" 
+          placeholder="Ex: 255.255.255.0"
+          autocomplete="off">
+      </div>
+
+      <button class="btn-calcular" (click)="calcular()">Calcular Rede</button>
+    </section>
+
+    <div class="alert error" *ngIf="erro">
+      ⚠ {{ erro }}
+    </div>
+
+    <section class="results-section" *ngIf="resultado">
+      <h2>Resultados da Análise</h2>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="label">IP Informado</span>
+          <span class="value">{{ resultado.enderecoIp }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Máscara</span>
+          <span class="value">{{ resultado.mascaraSubrede }}</span>
+        </div>
+        <div class="result-item highlight">
+          <span class="label">Prefixo CIDR</span>
+          <span class="value">{{ resultado.prefixoCidr }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Endereço da Rede</span>
+          <span class="value">{{ resultado.enderecoRede }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Broadcast</span>
+          <span class="value">{{ resultado.enderecoBroadcast }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Primeiro IP Válido</span>
+          <span class="value">{{ resultado.primeiroIpValido }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Último IP Válido</span>
+          <span class="value">{{ resultado.ultimoIpValido }}</span>
+        </div>
+        <div class="result-item highlight">
+          <span class="label">Hosts Disponíveis</span>
+          <span class="value">{{ resultado.quantidadeHosts }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Classe do IP</span>
+          <span class="value">{{ resultado.classeIp }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
